@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: s9x-glory-bot
+    env: python
+    region: singapore
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: PORT
+        value: 20000
+      - key: OWNER_PASSWORD
+        value: S9X2026!
+      - key: ADMIN_PASSWORD
+        value: S9X@Admin26
+      - key: PYTHONUNBUFFERED
+        value: "1"
+    autoDeploy: true
+    healthCheckPath: /api/ping
