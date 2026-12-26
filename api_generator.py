@@ -120,7 +120,7 @@ async def generate_batch(
                 pass
 
     reg = canonical_region(region)
-    emit(f"[S9X API] Requesting {count} guest account(s) → region={reg}, prefix={prefix or 'S9X'}...")
+    emit(f"[S9X API] Requesting {count} guest account(s) -> region={reg}, prefix={prefix or 'S9X'}...")
 
     url = f"{API_BASE}/gen"
     params = {"region": reg, "count": str(count)}
